@@ -232,11 +232,11 @@
         }
         .book-btn:hover { background: #d4af37; color: black; border-color: #d4af37; }
         
-      /* === SERIES LIST POP-UP (16:9 Rows) === */
+      /* === SERIES LIST POP-UP (3:4 Rows) === */
         #series-lightbox { align-items: flex-start; overflow-y: auto; padding: 80px 0; }
         .series-list-container { width: 90%; max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; z-index: 10005; }
         .series-row { display: flex; align-items: center; gap: 30px; background: rgba(0,0,0,0.6); padding: 20px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.2); }
-        .series-thumb { width: 280px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .series-thumb { width: 210px; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; flex-shrink: 0; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
         .series-thumb img { width: 100%; height: 100%; object-fit: cover; }
         
         /* FIX 1: Desktop Alignment (Title above, Button exactly below) */
@@ -357,19 +357,19 @@
             .book-btn { padding: 12px 20px; font-size: 13px; }
             /* 8. Series Pop-Up Mobile Fix */
             #series-lightbox { padding: 80px 0 40px 0; }
-            .series-row { flex-direction: column; align-items: flex-start; gap: 15px; padding: 15px; }
-            .series-thumb { width: 100%; max-width: 100%; }
+            .series-row { gap: 15px; padding: 15px; }
+            .series-thumb { width: 120px; }
             
-            /* FIX 3: Mobile Alignment (Title and Button on the SAME LINE) */
-            .series-info { flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; width: 100%; }
-            .series-info h4 { font-size: 16px; flex: 1; /* Allows text to take up the left space */ }
+            /* FIX 3: Mobile Alignment (Poster on the left, Title and Button on the right) */
+            .series-info { gap: 10px; }
+            .series-info h4 { font-size: 16px; }
             #series-lightbox .glass-btn { margin-top: 0; padding: 8px 16px; font-size: 12px; flex-shrink: 0; /* Prevents button from squishing */ }        } 
-        #series2-lightbox { align-items: flex-start; overflow-y: auto; padding: 80px 0; }
-#series2-lightbox .glass-btn { position: relative; bottom: auto; margin-top: 5px; padding: 10px 25px; }
+        #series2-lightbox, #series3-lightbox { align-items: flex-start; overflow-y: auto; padding: 80px 0; }
+#series2-lightbox .glass-btn, #series3-lightbox .glass-btn { position: relative; bottom: auto; margin-top: 5px; padding: 10px 25px; }
 
 @media screen and (max-width: 1024px) {
-    #series2-lightbox { padding: 80px 0 40px 0; }
-    #series2-lightbox .glass-btn { margin-top: 0; padding: 8px 16px; font-size: 12px; flex-shrink: 0; }
+    #series2-lightbox, #series3-lightbox { padding: 80px 0 40px 0; }
+    #series2-lightbox .glass-btn, #series3-lightbox .glass-btn { margin-top: 0; padding: 8px 16px; font-size: 12px; flex-shrink: 0; }
 }
     </style>
 </head>
@@ -407,7 +407,6 @@
         <div class="carousel-wrapper">
             <button class="slide-arrow left" onclick="scrollCarousel('track1', -1)">&#10094;</button>
             <div class="carousel-track" id="track1">
-                <div class="poster-card"><img src="newseries.jpg" alt="New Series"><a href="#" class="glass-btn btn-blue" onclick="openSeries2List(event)">CLICK HERE</a></div>
                 <div class="poster-card"><img src="poster1.jpg" alt="Film 1"><div class="glass-btn btn-red">COMING SOON</div></div>
                 <div class="poster-card"><img src="poster2.jpg" alt="Film 2"><a href="https://drive.google.com/file/d/1H96JFTNze_iXeyqtTMNyHbL42QGn4cCe/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
                 
@@ -418,7 +417,13 @@
 
                 <div class="poster-card"><img src="poster6.jpg" alt="Film 6"><a href="https://youtu.be/tJseHsXxyYQ?si=KJbuWXGvTBZEgXVZ" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
                  <div class="poster-card"><img src="poster7.jpg" alt="Film 7"><a href="https://youtu.be/wksVWWihDFA?si=lCgV2elq8sMkUWKn" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
-                 <div class="poster-card"><img src="poster8.jpg" alt="Film 8"><a href="https://drive.google.com/file/d/19-Z49ky-L6LLQjCrtmk3mnmm1lIDmsrS/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <!-- 6 NEW MOVIES: replace each PASTE_LINK with the film link. Until then the button shows COMING SOON. -->
+                <div class="poster-card"><img src="poster9.jpg" alt="Devuthani Ekadashi"><a href="PASTE_LINK_MOVIE_1" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <div class="poster-card"><img src="poster10.jpg" alt="Bhakt Dhruv Atal Tara"><a href="PASTE_LINK_MOVIE_2" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <div class="poster-card"><img src="poster11.jpg" alt="Saphala Ekadashi"><a href="PASTE_LINK_MOVIE_3" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <div class="poster-card"><img src="poster12.jpg" alt="Sachchi Mitrata"><a href="PASTE_LINK_MOVIE_4" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <div class="poster-card"><img src="poster13.jpg" alt="Mahamrityunjay Mantra"><a href="PASTE_LINK_MOVIE_5" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <div class="poster-card"><img src="poster14.jpg" alt="Geeta Jayanti"><a href="PASTE_LINK_MOVIE_6" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
 
             </div>
             <button class="slide-arrow right" onclick="scrollCarousel('track1', 1)">&#10095;</button>
@@ -426,14 +431,16 @@
     </section>
 
     <section id="ai-series">
-        <h2 class="work-title">AI SERIES</h2>
+        <h2 class="work-title">AI SERIES AND AI KIDS</h2>
         <div class="carousel-wrapper">
             <button class="slide-arrow left" onclick="scrollCarousel('track2', -1)">&#10094;</button>
             <div class="carousel-track" id="track2">
+                <div class="poster-card"><img src="newseries.jpg" alt="Ramayan"><a href="#" class="glass-btn btn-blue" onclick="openSeries2List(event)">CLICK HERE</a></div>
                 <div class="poster-card"><img src="series1.jpg" alt="Series 1"><a href="https://drive.google.com/file/d/15jKTZ4op6aVOnJIYHCce83ELJYIwjUm7/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
-               <div class="poster-card"><img src="NEW_IMAGE_NAME.jpg" alt="Series 2"><a href="#" class="glass-btn btn-blue" onclick="openSeriesList(event)">CLICK HERE</a></div>
-                <div class="poster-card"><img src="series22.jpg" alt="Series 22"><a href="https://youtu.be/qLgiNVI_Tqc?si=OSyCKSc0ikXZ6Fu7" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
+                <div class="poster-card"><img src="riyanshi.jpg" alt="Riyanshi and Tales"><a href="#" class="glass-btn btn-blue" onclick="openSeriesList(event)">CLICK HERE</a></div>
+                <div class="poster-card"><img src="series22.jpg" alt="Bhadrankar Suri Maharaj"><a href="#" class="glass-btn btn-blue" onclick="openSeries3List(event)">CLICK HERE</a></div>
                 <div class="poster-card"><img src="series3.jpg" alt="Series 3"><div class="glass-btn btn-red">COMING SOON</div></div>
+                <div class="poster-card"><img src="poster8.jpg" alt="Fox and the Grapes"><a href="https://drive.google.com/file/d/19-Z49ky-L6LLQjCrtmk3mnmm1lIDmsrS/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a></div>
 
                             </div>
             <button class="slide-arrow right" onclick="scrollCarousel('track2', 1)">&#10095;</button>
@@ -576,30 +583,26 @@
         <button class="back-btn" onclick="closeSeriesList()">&#10094; BACK</button>
         
         <div class="series-list-container">
-            <!-- SECTION 1 -->
+            <!-- RIYANSHI AND TALES: 3 links -->
             <div class="series-row">
-                <div class="series-thumb"><img src="thumb1.jpg" alt="Series 1"></div>
+                <div class="series-thumb"><img src="riyanshi1.jpg" alt="THAND AAYI!"></div>
                 <div class="series-info">
-                    <h4>Teach To Your Needy People</h4>
-                    <a href="https://drive.google.com/file/d/1uJst4jODOkhWT_Ozpdd46gw3HGUuAcXe/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                    <h4>THAND AAYI!</h4>
+                    <a href="PASTE_LINK_RIYANSHI_1" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
                 </div>
             </div>
-
-            <!-- SECTION 2 -->
             <div class="series-row">
-                <div class="series-thumb"><img src="thumb2.jpg" alt="Series 2"></div>
+                <div class="series-thumb"><img src="riyanshi2.jpg" alt="BHINDI?"></div>
                 <div class="series-info">
-                    <h4>Teach Your Elders</h4>
-                    <a href="https://drive.google.com/file/d/1Ne7EpmfZ6ETyQOs_4SHHgzkzBbP7JQ83/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                    <h4>BHINDI?</h4>
+                    <a href="PASTE_LINK_RIYANSHI_2" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
                 </div>
             </div>
-
-            <!-- SECTION 3 -->
             <div class="series-row">
-                <div class="series-thumb"><img src="thumb3.jpg" alt="Series 3"></div>
+                <div class="series-thumb"><img src="riyanshi3.jpg" alt="BAARI-BAARI JHOOLA"></div>
                 <div class="series-info">
-                    <h4>Teach Your Young Ones</h4>
-                    <a href="https://drive.google.com/file/d/1paYVsokbibeveKpaN98QPJNbLWkd8-6R/view?usp=drivesdk" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                    <h4>BAARI-BAARI JHOOLA</h4>
+                    <a href="PASTE_LINK_RIYANSHI_3" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
                 </div>
             </div>
         </div>
@@ -668,6 +671,41 @@
 
     </div>
 </div>
+
+    <!-- Series 3 Pop-Up: Bhadrankar Suri Maharaj (4 Episodes) -->
+    <div id="series3-lightbox" class="fullscreen-overlay">
+        <button class="back-btn" onclick="closeSeries3List()">&#10094; BACK</button>
+        <div class="series-list-container">
+            <div class="series-row">
+                <div class="series-thumb"><img src="series22.jpg" alt="BHADRANKAR SURI MAHARAJ EPISODE 1"></div>
+                <div class="series-info">
+                    <h4>BHADRANKAR SURI MAHARAJ EPISODE 1</h4>
+                    <a href="https://youtu.be/qLgiNVI_Tqc?si=OSyCKSc0ikXZ6Fu7" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                </div>
+            </div>
+            <div class="series-row">
+                <div class="series-thumb"><img src="series22.jpg" alt="BHADRANKAR SURI MAHARAJ EPISODE 2"></div>
+                <div class="series-info">
+                    <h4>BHADRANKAR SURI MAHARAJ EPISODE 2</h4>
+                    <a href="PASTE_LINK_BHADRANKAR_2" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                </div>
+            </div>
+            <div class="series-row">
+                <div class="series-thumb"><img src="series22.jpg" alt="BHADRANKAR SURI MAHARAJ EPISODE 3"></div>
+                <div class="series-info">
+                    <h4>BHADRANKAR SURI MAHARAJ EPISODE 3</h4>
+                    <a href="PASTE_LINK_BHADRANKAR_3" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                </div>
+            </div>
+            <div class="series-row">
+                <div class="series-thumb"><img src="series22.jpg" alt="BHADRANKAR SURI MAHARAJ EPISODE 4"></div>
+                <div class="series-info">
+                    <h4>BHADRANKAR SURI MAHARAJ EPISODE 4</h4>
+                    <a href="PASTE_LINK_BHADRANKAR_4" class="glass-btn btn-blue" onclick="handleLinkClick(event, this)">WATCH NOW</a>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script>
         // 1. Scroll Spy Navigation Highlight Observer Engine
@@ -760,22 +798,31 @@
                 turnPage(-1);
             }
         }
-        // 7. Series List Pop-Up Engine
-        function openSeriesList(event) {
+        // 7. Series Pop-Ups (CLICK HERE turns green like WATCH NOW, then opens)
+        function openPopup(event, popupId) {
             event.preventDefault();
-            document.getElementById('series-lightbox').classList.add('active');
+            const button = event.currentTarget;
+            button.classList.add('clicked');
+            setTimeout(() => {
+                document.getElementById(popupId).classList.add('active');
+                button.classList.remove('clicked');
+            }, 250);
         }
-        function closeSeriesList() {
-            document.getElementById('series-lightbox').classList.remove('active');
-        }
-       // 8. Series 2 (7 Episodes) Pop-Up
-function openSeries2List(event) {
-    event.preventDefault();
-    document.getElementById('series2-lightbox').classList.add('active');
-}
-function closeSeries2List() {
-    document.getElementById('series2-lightbox').classList.remove('active');
-}
+        function closePopup(popupId) { document.getElementById(popupId).classList.remove('active'); }
+
+        function openSeriesList(event) { openPopup(event, 'series-lightbox'); }    // Riyanshi and Tales
+        function closeSeriesList() { closePopup('series-lightbox'); }
+        function openSeries2List(event) { openPopup(event, 'series2-lightbox'); }  // Ramayan
+        function closeSeries2List() { closePopup('series2-lightbox'); }
+        function openSeries3List(event) { openPopup(event, 'series3-lightbox'); }  // Bhadrankar Suri Maharaj
+        function closeSeries3List() { closePopup('series3-lightbox'); }
+
+        // 8. Any button whose link still says PASTE_LINK shows a red COMING SOON
+        document.querySelectorAll('a[href^="PASTE_LINK"]').forEach(link => {
+            link.removeAttribute('href');
+            link.classList.replace('btn-blue', 'btn-red');
+            link.textContent = 'COMING SOON';
+        });
     </script>
 </body>
 </html>
